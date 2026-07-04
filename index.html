@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klejdis Shimaj — Property &amp; Wealth Advisor for Expats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1f33;
+    --ink-deep:#071627;
+    --blueprint:#2e5c8a;
+    --blueprint-line:rgba(127,179,213,0.28);
+    --cyan:#7fb3d5;
+    --brass:#c9a227;
+    --brass-soft:#e0c168;
+    --paper:#eeeee2;
+    --paper-dim:#c7cdd2;
+    --slate:#8b98a5;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  ::selection{background:var(--brass);color:var(--ink-deep);}
+
+  /* ---------- blueprint grid backdrop ---------- */
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:
+      linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .grid-bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(10,31,51,0) 0%, var(--ink) 78%);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 22px 6vw;
+    background: linear-gradient(180deg, rgba(10,31,51,0.92), rgba(10,31,51,0));
+    backdrop-filter: blur(2px);
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--brass);}
+  .nav-links{
+    display:flex;
+    gap:2.4rem;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+  .nav-links a{transition:color .25s ease;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--cyan);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    z-index:1;
+    min-height:100svh;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items:center;
+    padding: 0 6vw;
+    gap:2rem;
+  }
+  .hero-copy{padding-top:4rem;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:0.7rem;
+    margin-bottom:1.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--cyan);
+    display:inline-block;
+  }
+
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2.6rem, 5vw, 4.4rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--brass-soft);
+  }
+
+  .hero-sub{
+    margin-top:1.8rem;
+    max-width:46ch;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--paper-dim);
+  }
+
+  .cta-row{
+    margin-top:2.6rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    padding: 0.95rem 1.6rem;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    transition: all .25s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--ink-deep);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{
+    background:var(--brass-soft);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    border-color: var(--blueprint-line);
+    color:var(--paper);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{
+    border-color:var(--cyan);
+    color:var(--cyan);
+  }
+
+  .hero-canvas-wrap{
+    position:relative;
+    height:min(70vh, 620px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  #globe-canvas{width:100%;height:100%;display:block;cursor:grab;}
+  #globe-canvas:active{cursor:grabbing;}
+
+  .coord-label{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:var(--slate);
+    pointer-events:none;
+  }
+  .coord-label.tl{top:6%;left:2%;}
+  .coord-label.br{bottom:8%;right:0%;text-align:right;}
+
+  /* ---------- section shared ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding: 8rem 6vw;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:1.2rem;
+    margin-bottom:3.5rem;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--brass);
+  }
+  .section-title{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.8rem, 3vw, 2.6rem);
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:var(--blueprint-line);
+  }
+
+  /* ---------- services (dimension-line style) ---------- */
+  .services{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top:1px solid var(--blueprint-line);
+  }
+  .service{
+    padding: 2.4rem 1.8rem 2.4rem 0;
+    border-right:1px solid var(--blueprint-line);
+    border-bottom:1px solid var(--blueprint-line);
+    position:relative;
+  }
+  .service:last-child{border-right:none;}
+  .service-tag{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    color:var(--cyan);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:1.1rem;
+  }
+  .service h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:1.35rem;
+    margin-bottom:0.9rem;
+    color:var(--paper);
+  }
+  .service p{
+    color:var(--paper-dim);
+    font-size:0.94rem;
+    line-height:1.6;
+  }
+
+  /* ---------- profile / photo section ---------- */
+  .profile{
+    display:grid;
+    grid-template-columns: 0.62fr 1.38fr;
+    gap: 4.5rem;
+    align-items:start;
+  }
+  .frame-wrap{
+    position:relative;
+  }
+  .frame{
+    width:100%;
+    max-width:340px;
+    aspect-ratio: 9 / 16;
+    border:1px solid var(--brass);
+    padding:10px;
+    position:relative;
+  }
+  .frame::before, .frame::after{
+    content:"";
+    position:absolute;
+    width:14px;height:14px;
+    border-color:var(--brass);
+  }
+  .frame::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid;}
+  .frame::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid;}
+  .frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    background:var(--ink-deep);
+    filter: grayscale(15%) contrast(1.02);
+  }
+  .frame-caption{
+    margin-top:1rem;
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    color:var(--slate);
+    display:flex;
+    justify-content:space-between;
+  }
+  .frame-caption span:last-child{color:var(--brass);}
+
+  .profile-copy h3{
+    font-family:var(--display);
+    font-size:1.7rem;
+    font-weight:500;
+    margin-bottom:1.4rem;
+  }
+  .profile-copy p{
+    color:var(--paper-dim);
+    line-height:1.75;
+    font-size:1rem;
+    max-width:60ch;
+    margin-bottom:1.2rem;
+  }
+  .profile-copy p:last-child{margin-bottom:0;}
+  .profile-copy strong{color:var(--brass-soft);font-weight:600;}
+
+  /* ---------- contact ---------- */
+  .contact{
+    background: var(--ink-deep);
+    border-top:1px solid var(--blueprint-line);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap:3rem;
+    align-items:end;
+  }
+  .contact-title{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2rem, 4vw, 3.2rem);
+    line-height:1.1;
+    max-width:16ch;
+  }
+  .contact-title em{font-style:italic;color:var(--brass-soft);font-weight:400;}
+
+  .contact-cards{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .contact-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 1.4rem 0;
+    border-bottom:1px solid var(--blueprint-line);
+    transition: padding-left .25s ease;
+  }
+  .contact-card:hover{padding-left:0.6rem;}
+  .contact-card .label{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    color:var(--slate);
+    text-transform:uppercase;
+  }
+  .contact-card .value{
+    font-family:var(--display);
+    font-size:1.3rem;
+    color:var(--paper);
+  }
+  .contact-card:hover .value{color:var(--cyan);}
+  .arrow{color:var(--brass);font-family:var(--mono);}
+
+  footer{
+    padding: 2.4rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:0.68rem;
+    color:var(--slate);
+    letter-spacing:0.06em;
+    border-top:1px solid var(--blueprint-line);
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr;padding-top:6.5rem;}
+    .hero-canvas-wrap{height:340px;order:-1;}
+    .hero-copy{padding-top:0;}
+    .services{grid-template-columns:1fr;}
+    .service{border-right:none;padding-right:0;}
+    .profile{grid-template-columns:1fr;gap:2.5rem;}
+    .contact-grid{grid-template-columns:1fr;gap:2rem;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<nav>
+  <div class="logo">Klejdis <span>Shimaj</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#profile">Profile</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Property &amp; Wealth Advisory — For Expats</div>
+    <h1>Draw the <em>blueprint</em> for your life here.</h1>
+    <p class="hero-sub">
+      Relocating is a huge adventure — building long-term wealth should be part of it. I help expats
+      navigate the local property market with zero-money-down strategies and smart tax deductions,
+      so your money works as hard as you do.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:kshimaj.investig@gmail.com">Start a conversation ↗</a>
+      <a class="btn btn-ghost" href="tel:+4917668764079">+49 176 68764079</a>
+    </div>
+  </div>
+
+  <div class="hero-canvas-wrap">
+    <canvas id="globe-canvas"></canvas>
+    <div class="coord-label tl">RELOCATION<br>VECTOR / 01</div>
+    <div class="coord-label br">NEW HOME<br>COORDINATES LOCKED</div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="section-head reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">How I help you build here</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services">
+    <div class="service reveal">
+      <span class="service-tag">Structure</span>
+      <h3>Zero money down</h3>
+      <p>Financing strategies designed for expats, so you can secure property without tying up capital you need for the move itself.</p>
+    </div>
+    <div class="service reveal">
+      <span class="service-tag">Efficiency</span>
+      <h3>Tax deductions</h3>
+      <p>Local tax rules turned into leverage — structuring your investment so more of your return stays in your pocket.</p>
+    </div>
+    <div class="service reveal">
+      <span class="service-tag">Guidance</span>
+      <h3>Market navigation</h3>
+      <p>Take the guesswork out of a foreign market with someone who reads it fluently, from listings to closing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="section-head reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Profile</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="profile">
+    <div class="frame-wrap reveal">
+      <div class="frame">
+        <img src="./img1.jpeg" alt="Klejdis Shima">
+      </div>
+      <div class="frame-caption">
+        <span>FIG. 01 — PORTRAIT</span>
+        <span>9 : 16</span>
+      </div>
+    </div>
+    <div class="profile-copy reveal">
+      <h3>Klejdis Shimaj</h3>
+      <p>
+        Relocating is a huge adventure — and building your financial future here should be part of it.
+        I help expats navigate the local property market to secure <strong>long-term wealth</strong>.
+      </p>
+      <p>
+        With smart strategies like zero-money-down options and powerful tax deductions, I take the
+        guesswork out of investing, so this country can feel like home while your money works harder
+        for your future.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-grid">
+    <h2 class="contact-title reveal">Let's make this <em>country feel like home.</em></h2>
+    <div class="contact-cards reveal">
+      <a class="contact-card" href="mailto:kshimaj.investig@gmail.com">
+        <div>
+          <span class="label">Email</span><br>
+          <span class="value">kshimaj.investig@gmail.com</span>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="contact-card" href="tel:+4917668764079">
+        <div>
+          <span class="label">Mobile</span><br>
+          <span class="value">+49 176 68764079</span>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> Klejdis Shima</span>
+  <span>Property &amp; Wealth Advisory</span>
+<br><br><br>
+<a href="https://brigli-the-coder.com/">Made by Brigli Bushati's Coding</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- scroll reveal ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  /* ---------- three.js blueprint globe ---------- */
+  (function(){
+    const canvas = document.getElementById('globe-canvas');
+    const wrap = canvas.parentElement;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    function resize(){
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // core wireframe sphere (the "world")
+    const coreGeo = new THREE.IcosahedronGeometry(1.9, 3);
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: 0x7fb3d5,
+      wireframe:true,
+      transparent:true,
+      opacity:0.34
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    group.add(core);
+
+    // outer latitude rings, like a survey instrument
+    for(let i=0;i<3;i++){
+      const ringGeo = new THREE.TorusGeometry(2.35 + i*0.22, 0.004, 8, 96);
+      const ringMat = new THREE.MeshBasicMaterial({color:0xc9a227, transparent:true, opacity:0.35 - i*0.08});
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI/2.3 + i*0.35;
+      ring.rotation.y = i*0.6;
+      group.add(ring);
+    }
+
+    // city / node markers with a highlighted "new home" pin
+    const markerGroup = new THREE.Group();
+    const markerCount = 9;
+    const markers = [];
+    for(let i=0;i<markerCount;i++){
+      const phi = Math.acos(-1 + (2*i)/markerCount);
+      const theta = Math.sqrt(markerCount * Math.PI) * phi;
+      const r = 1.92;
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta);
+      const z = r * Math.cos(phi);
+
+      const isHome = i === 4;
+      const size = isHome ? 0.05 : 0.024;
+      const dotGeo = new THREE.SphereGeometry(size, 12, 12);
+      const dotMat = new THREE.MeshBasicMaterial({color: isHome ? 0xc9a227 : 0xeeeee2});
+      const dot = new THREE.Mesh(dotGeo, dotMat);
+      dot.position.set(x, y, z);
+      markerGroup.add(dot);
+      markers.push({mesh:dot, isHome});
+
+      if(isHome){
+        const glowGeo = new THREE.RingGeometry(size*1.6, size*2.4, 24);
+        const glowMat = new THREE.MeshBasicMaterial({color:0xc9a227, transparent:true, opacity:0.55, side:THREE.DoubleSide});
+        const glow = new THREE.Mesh(glowGeo, glowMat);
+        glow.position.copy(dot.position);
+        glow.lookAt(camera.position);
+        markerGroup.add(glow);
+        markers.push({mesh:glow, isHome:true, isGlow:true});
+      }
+    }
+    group.add(markerGroup);
+
+    // faint dashed connective arcs suggesting travel paths
+    const arcMat = new THREE.LineDashedMaterial({color:0x7fb3d5, dashSize:0.06, gapSize:0.05, transparent:true, opacity:0.4});
+    for(let i=0;i<4;i++){
+      const start = markers[Math.floor(Math.random()*markers.length)].mesh.position;
+      const homeMarker = markers.find(m=>m.isHome && !m.isGlow).mesh.position;
+      const mid = start.clone().add(homeMarker).multiplyScalar(0.5).normalize().multiplyScalar(2.5);
+      const curve = new THREE.QuadraticBezierCurve3(start.clone(), mid, homeMarker.clone());
+      const pts = curve.getPoints(40);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const line = new THREE.Line(geo, arcMat);
+      line.computeLineDistances();
+      group.add(line);
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1));
+
+    /* pointer drag rotation */
+    let dragging = false, lastX = 0, lastY = 0;
+    let velX = 0.0016, velY = 0;
+
+    function pointerDown(x,y){ dragging = true; lastX = x; lastY = y; }
+    function pointerMove(x,y){
+      if(!dragging) return;
+      const dx = x - lastX, dy = y - lastY;
+      group.rotation.y += dx * 0.005;
+      group.rotation.x += dy * 0.005;
+      group.rotation.x = Math.max(-1, Math.min(1, group.rotation.x));
+      velX = dx * 0.0006;
+      lastX = x; lastY = y;
+    }
+    function pointerUp(){ dragging = false; }
+
+    canvas.addEventListener('mousedown', e=>pointerDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e=>pointerMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', pointerUp);
+    canvas.addEventListener('touchstart', e=>{const t=e.touches[0];pointerDown(t.clientX,t.clientY);}, {passive:true});
+    canvas.addEventListener('touchmove', e=>{const t=e.touches[0];pointerMove(t.clientX,t.clientY);}, {passive:true});
+    canvas.addEventListener('touchend', pointerUp);
+
+    let clock = new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+
+      if(!prefersReduced){
+        if(!dragging){
+          group.rotation.y += velX;
+          velX += (0.0016 - velX) * 0.02;
+        }
+        markers.forEach(m=>{
+          if(m.isGlow){
+            const s = 1 + Math.sin(clock.elapsedTime*2.4)*0.15;
+            m.mesh.scale.set(s,s,s);
+            m.mesh.lookAt(camera.position);
+          }
+        });
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+</script>
+
+</body>
+</html>
